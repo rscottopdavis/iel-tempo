@@ -1,0 +1,6 @@
+service_id,name,unit,billing_period,currency
+S01,Local operational support,service-hour,monthly,EUR
+S02,Vendor coordination,service-hour,monthly,EUR
+S03,Distribution support,service-hour,monthly,EUR
+S04,Local reporting,service-hour,monthly,EUR
+S05,Implementation support,service-hour,monthly,EUR

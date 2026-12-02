@@ -1,0 +1,236 @@
+{
+  "schema_version": "chord.decision_record/0.2",
+  "engine_version": "chord-engine/0.1.0",
+  "generated_at": "2026-11-24T12:00:00+00:00",
+  "as_of": "2026-11-24",
+  "policy_version": "commercial_policy@2026-11-24+sha256:94c7cac8ee41",
+  "data_snapshot": {
+    "snapshot_id": "sha256:9b8aef22c47a83e3",
+    "files": {
+      "markets.csv": "caeeeb2a1799cafdb989c55e0b158e73b3d5925b3bfb9f85b92d96314d49ec95",
+      "services.csv": "8dd80870c06495b1128ef24a91ae33b82c1e6d7db439c1c304b927a66d152650",
+      "partners.csv": "ce964c4d05c82ac789ffc4c3cf0e17166e2374f893920b4047ce4649f54798ae",
+      "rates.csv": "e93472773b9c483fae8f9bd97bacc135e03bbc88cca7653ff28e1668464bfaab",
+      "customers.csv": "de06ac81b7ec74fb25d329e84f5faa9e259c7db322a6a5f066181db6c352cffd"
+    }
+  },
+  "opportunity": {
+    "request": {
+      "customer_id": "C002",
+      "country_code": "FI",
+      "service_id": "S01",
+      "monthly_hours": 40,
+      "customer_price_per_hour_eur": "100.00"
+    },
+    "validated": {
+      "country_code": "FI",
+      "service_id": "S01",
+      "monthly_hours": 40,
+      "customer_price_per_hour_eur": "100.00",
+      "customer_id": "C002"
+    },
+    "customer": {
+      "customer_id": "C002",
+      "name": "CCG Demo Customer 002",
+      "segment": "Consumer goods",
+      "home_country": "DE",
+      "note": "Display only; does not affect pricing"
+    }
+  },
+  "status": "blocked",
+  "block_reasons": [
+    "no_eligible_partner"
+  ],
+  "errors": [
+    {
+      "code": "no_eligible_partner",
+      "message": "No eligible partner in FI for S01",
+      "field": null,
+      "source_ids": []
+    }
+  ],
+  "warnings": [
+    "Expired rate: P040 S01 rate R196 expired 2026-10-31; partner excluded."
+  ],
+  "partners_evaluated": [
+    "P039",
+    "P040"
+  ],
+  "partners_eligible": [],
+  "partners_excluded": [
+    {
+      "partner_id": "P039",
+      "reasons": [
+        {
+          "code": "quality_below_minimum",
+          "message": "Quality 73 is below minimum 75",
+          "field": null,
+          "source_ids": [
+            "partners.csv:P039"
+          ]
+        }
+      ]
+    },
+    {
+      "partner_id": "P040",
+      "reasons": [
+        {
+          "code": "rate_expired",
+          "message": "Rate R196 expired 2026-10-31 (as-of 2026-11-24)",
+          "field": null,
+          "source_ids": [
+            "rates.csv:R196"
+          ]
+        }
+      ]
+    }
+  ],
+  "default_recommendation": null,
+  "alternatives": [],
+  "human_selection": null,
+  "selected_scenario": null,
+  "financials": null,
+  "required_approval": null,
+  "business_justification": null,
+  "review_ready": false,
+  "review_blockers": [
+    "Quote blocked: no_eligible_partner"
+  ],
+  "governance_checks": [
+    {
+      "check_id": "policy.loaded",
+      "description": "Commercial policy loaded and validated",
+      "outcome": "passed",
+      "detail": "commercial_policy@2026-11-24+sha256:94c7cac8ee41",
+      "source_ids": [
+        "commercial_policy.json"
+      ]
+    },
+    {
+      "check_id": "data.integrity",
+      "description": "Source data integrity validated",
+      "outcome": "passed",
+      "detail": "No integrity issues",
+      "source_ids": [
+        "sha256:9b8aef22c47a83e3"
+      ]
+    },
+    {
+      "check_id": "input.required_fields",
+      "description": "All required inputs provided",
+      "outcome": "passed",
+      "detail": "country, service, hours and price provided",
+      "source_ids": []
+    },
+    {
+      "check_id": "input.monthly_hours",
+      "description": "Monthly hours are whole and positive",
+      "outcome": "passed",
+      "detail": "40 service hours per month",
+      "source_ids": []
+    },
+    {
+      "check_id": "input.price",
+      "description": "Customer price is positive with at most 2 decimals",
+      "outcome": "passed",
+      "detail": "EUR 100.00 per hour",
+      "source_ids": []
+    },
+    {
+      "check_id": "input.market_supported",
+      "description": "Target market is supported",
+      "outcome": "passed",
+      "detail": "Finland",
+      "source_ids": [
+        "markets.csv:FI"
+      ]
+    },
+    {
+      "check_id": "input.service_supported",
+      "description": "Service is supported",
+      "outcome": "passed",
+      "detail": "Local operational support",
+      "source_ids": [
+        "services.csv:S01"
+      ]
+    },
+    {
+      "check_id": "input.customer",
+      "description": "Optional customer reference",
+      "outcome": "passed",
+      "detail": "Display only; does not affect pricing",
+      "source_ids": [
+        "customers.csv:C002"
+      ]
+    },
+    {
+      "check_id": "eligibility.partner_screening",
+      "description": "Partners screened against eligibility rules",
+      "outcome": "failed",
+      "detail": "2 partners in FI screened; 0 eligible",
+      "source_ids": [
+        "partners.csv:P039",
+        "partners.csv:P040"
+      ]
+    },
+    {
+      "check_id": "rates.conflict_check",
+      "description": "Duplicate active rate conflicts checked",
+      "outcome": "passed",
+      "detail": "No conflicting active rates",
+      "source_ids": []
+    },
+    {
+      "check_id": "ranking.quality_first",
+      "description": "Eligible partners ranked (quality, cost, ID)",
+      "outcome": "not_performed",
+      "detail": "Not run: no eligible partner",
+      "source_ids": []
+    },
+    {
+      "check_id": "financials.calculated",
+      "description": "Revenue, cost, profit and margin calculated",
+      "outcome": "not_performed",
+      "detail": "Not run: no eligible partner",
+      "source_ids": []
+    },
+    {
+      "check_id": "approval.routing",
+      "description": "Approval route determined from policy thresholds",
+      "outcome": "not_performed",
+      "detail": "Not run: no eligible partner",
+      "source_ids": []
+    }
+  ],
+  "explanation": {
+    "mode": "deterministic",
+    "label": "Rule-based explanation — no live AI",
+    "ai_generated": false,
+    "text": "Recommendation:\n- No quote can be produced: no eligible partner.\n- No eligible partner in FI for S01\nCommercial implications:\n- The opportunity cannot be served from the current partner network under current policy.\nRisks:\n- P039 excluded: Quality 73 is below minimum 75\n- P040 excluded: Rate R196 expired 2026-10-31 (as-of 2026-11-24)\nNext actions:\n- Ask Partner Management whether expired rates can be renewed or new partners verified.\n- Do not promise delivery or price to the customer until an eligible partner exists.\nNo approval has been granted; authorized human review is required.",
+    "model": null,
+    "referenced_ids": [
+      "P039",
+      "P040"
+    ],
+    "sections": {
+      "Recommendation": [
+        "No quote can be produced: no eligible partner.",
+        "No eligible partner in FI for S01"
+      ],
+      "Commercial implications": [
+        "The opportunity cannot be served from the current partner network under current policy."
+      ],
+      "Risks": [
+        "P039 excluded: Quality 73 is below minimum 75",
+        "P040 excluded: Rate R196 expired 2026-10-31 (as-of 2026-11-24)"
+      ],
+      "Next actions": [
+        "Ask Partner Management whether expired rates can be renewed or new partners verified.",
+        "Do not promise delivery or price to the customer until an eligible partner exists."
+      ]
+    }
+  },
+  "validated_advisory_actions": [],
+  "hypothetical_price_scenarios": [],
+  "ai_diagnostic_evaluation": null
+}

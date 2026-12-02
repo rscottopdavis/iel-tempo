@@ -1,0 +1,25 @@
+[theme]
+base = "light"
+primaryColor = "#315D58"
+backgroundColor = "#FCFAF5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#142D30"
+borderColor = "#D9DFD6"
+showWidgetBorder = true
+baseRadius = "0.4rem"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#F5F1E8"
+secondaryBackgroundColor = "#FFFFFF"
+borderColor = "#CFC6B2"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+# Visitors may upload one Chord decision record (a few KB); cap uploads at 1 MB.
+maxUploadSize = 1

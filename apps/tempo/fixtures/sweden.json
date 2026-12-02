@@ -1,0 +1,345 @@
+{
+  "schema_version": "chord.decision_record/0.2",
+  "engine_version": "chord-engine/0.1.0",
+  "generated_at": "2026-11-24T12:00:00+00:00",
+  "as_of": "2026-11-24",
+  "policy_version": "commercial_policy@2026-11-24+sha256:94c7cac8ee41",
+  "data_snapshot": {
+    "snapshot_id": "sha256:9b8aef22c47a83e3",
+    "files": {
+      "markets.csv": "caeeeb2a1799cafdb989c55e0b158e73b3d5925b3bfb9f85b92d96314d49ec95",
+      "services.csv": "8dd80870c06495b1128ef24a91ae33b82c1e6d7db439c1c304b927a66d152650",
+      "partners.csv": "ce964c4d05c82ac789ffc4c3cf0e17166e2374f893920b4047ce4649f54798ae",
+      "rates.csv": "e93472773b9c483fae8f9bd97bacc135e03bbc88cca7653ff28e1668464bfaab",
+      "customers.csv": "de06ac81b7ec74fb25d329e84f5faa9e259c7db322a6a5f066181db6c352cffd"
+    }
+  },
+  "opportunity": {
+    "request": {
+      "customer_id": "C001",
+      "country_code": "SE",
+      "service_id": "S01",
+      "monthly_hours": 100,
+      "customer_price_per_hour_eur": "100.00"
+    },
+    "validated": {
+      "country_code": "SE",
+      "service_id": "S01",
+      "monthly_hours": 100,
+      "customer_price_per_hour_eur": "100.00",
+      "customer_id": "C001"
+    },
+    "customer": {
+      "customer_id": "C001",
+      "name": "CCG Demo Customer 001",
+      "segment": "Technology",
+      "home_country": "DE",
+      "note": "Display only; does not affect pricing"
+    }
+  },
+  "status": "recommendation_pending_human_review",
+  "block_reasons": [],
+  "errors": [],
+  "warnings": [],
+  "partners_evaluated": [
+    "P030",
+    "P031",
+    "P032"
+  ],
+  "partners_eligible": [
+    "P030",
+    "P031"
+  ],
+  "partners_excluded": [
+    {
+      "partner_id": "P032",
+      "reasons": [
+        {
+          "code": "unverified",
+          "message": "Partner is not verified",
+          "field": null,
+          "source_ids": [
+            "partners.csv:P032"
+          ]
+        }
+      ]
+    }
+  ],
+  "default_recommendation": {
+    "rank": 1,
+    "partner_id": "P030",
+    "partner_name": "CCG Demo SE-01",
+    "quality_score": 92,
+    "rate_id": "R146",
+    "financials": {
+      "monthly_hours": 100,
+      "price_per_hour_eur": "100.00",
+      "cost_per_hour_eur": "68",
+      "revenue_eur": "10000.00",
+      "direct_cost_eur": "6800",
+      "gross_profit_eur": "3200.00",
+      "margin_pct_exact": "32",
+      "margin_pct_display": "32.0000"
+    },
+    "approval": {
+      "level": "sales",
+      "label": "Sales review",
+      "reasons": [
+        "Margin at or above 25% requires sales review",
+        "All quotes require human review; no approval is granted by the engine"
+      ],
+      "below_target_warning": false,
+      "loss_warning": false,
+      "business_justification_required": false,
+      "finance_input_recommended": false,
+      "break_even_warning": false,
+      "status": "pending_human_review"
+    },
+    "tradeoff_vs_default": null
+  },
+  "alternatives": [
+    {
+      "rank": 2,
+      "partner_id": "P031",
+      "partner_name": "CCG Demo SE-02",
+      "quality_score": 85,
+      "rate_id": "R151",
+      "financials": {
+        "monthly_hours": 100,
+        "price_per_hour_eur": "100.00",
+        "cost_per_hour_eur": "62",
+        "revenue_eur": "10000.00",
+        "direct_cost_eur": "6200",
+        "gross_profit_eur": "3800.00",
+        "margin_pct_exact": "38",
+        "margin_pct_display": "38.0000"
+      },
+      "approval": {
+        "level": "sales",
+        "label": "Sales review",
+        "reasons": [
+          "Margin at or above 25% requires sales review",
+          "All quotes require human review; no approval is granted by the engine"
+        ],
+        "below_target_warning": false,
+        "loss_warning": false,
+        "business_justification_required": false,
+        "finance_input_recommended": false,
+        "break_even_warning": false,
+        "status": "pending_human_review"
+      },
+      "tradeoff_vs_default": {
+        "versus_partner_id": "P030",
+        "quality_delta": -7,
+        "cost_per_hour_delta_eur": "-6",
+        "gross_profit_delta_eur": "600.00",
+        "margin_pp_delta": "6.0000",
+        "approval_level_change": null
+      }
+    }
+  ],
+  "human_selection": null,
+  "selected_scenario": {
+    "rank": 1,
+    "partner_id": "P030",
+    "partner_name": "CCG Demo SE-01",
+    "quality_score": 92,
+    "rate_id": "R146",
+    "financials": {
+      "monthly_hours": 100,
+      "price_per_hour_eur": "100.00",
+      "cost_per_hour_eur": "68",
+      "revenue_eur": "10000.00",
+      "direct_cost_eur": "6800",
+      "gross_profit_eur": "3200.00",
+      "margin_pct_exact": "32",
+      "margin_pct_display": "32.0000"
+    },
+    "approval": {
+      "level": "sales",
+      "label": "Sales review",
+      "reasons": [
+        "Margin at or above 25% requires sales review",
+        "All quotes require human review; no approval is granted by the engine"
+      ],
+      "below_target_warning": false,
+      "loss_warning": false,
+      "business_justification_required": false,
+      "finance_input_recommended": false,
+      "break_even_warning": false,
+      "status": "pending_human_review"
+    },
+    "tradeoff_vs_default": null
+  },
+  "financials": {
+    "monthly_hours": 100,
+    "price_per_hour_eur": "100.00",
+    "cost_per_hour_eur": "68",
+    "revenue_eur": "10000.00",
+    "direct_cost_eur": "6800",
+    "gross_profit_eur": "3200.00",
+    "margin_pct_exact": "32",
+    "margin_pct_display": "32.0000"
+  },
+  "required_approval": {
+    "level": "sales",
+    "label": "Sales review",
+    "reasons": [
+      "Margin at or above 25% requires sales review",
+      "All quotes require human review; no approval is granted by the engine"
+    ],
+    "below_target_warning": false,
+    "loss_warning": false,
+    "business_justification_required": false,
+    "finance_input_recommended": false,
+    "break_even_warning": false,
+    "status": "pending_human_review"
+  },
+  "business_justification": null,
+  "review_ready": true,
+  "review_blockers": [],
+  "governance_checks": [
+    {
+      "check_id": "policy.loaded",
+      "description": "Commercial policy loaded and validated",
+      "outcome": "passed",
+      "detail": "commercial_policy@2026-11-24+sha256:94c7cac8ee41",
+      "source_ids": [
+        "commercial_policy.json"
+      ]
+    },
+    {
+      "check_id": "data.integrity",
+      "description": "Source data integrity validated",
+      "outcome": "passed",
+      "detail": "No integrity issues",
+      "source_ids": [
+        "sha256:9b8aef22c47a83e3"
+      ]
+    },
+    {
+      "check_id": "input.required_fields",
+      "description": "All required inputs provided",
+      "outcome": "passed",
+      "detail": "country, service, hours and price provided",
+      "source_ids": []
+    },
+    {
+      "check_id": "input.monthly_hours",
+      "description": "Monthly hours are whole and positive",
+      "outcome": "passed",
+      "detail": "100 service hours per month",
+      "source_ids": []
+    },
+    {
+      "check_id": "input.price",
+      "description": "Customer price is positive with at most 2 decimals",
+      "outcome": "passed",
+      "detail": "EUR 100.00 per hour",
+      "source_ids": []
+    },
+    {
+      "check_id": "input.market_supported",
+      "description": "Target market is supported",
+      "outcome": "passed",
+      "detail": "Sweden",
+      "source_ids": [
+        "markets.csv:SE"
+      ]
+    },
+    {
+      "check_id": "input.service_supported",
+      "description": "Service is supported",
+      "outcome": "passed",
+      "detail": "Local operational support",
+      "source_ids": [
+        "services.csv:S01"
+      ]
+    },
+    {
+      "check_id": "input.customer",
+      "description": "Optional customer reference",
+      "outcome": "passed",
+      "detail": "Display only; does not affect pricing",
+      "source_ids": [
+        "customers.csv:C001"
+      ]
+    },
+    {
+      "check_id": "eligibility.partner_screening",
+      "description": "Partners screened against eligibility rules",
+      "outcome": "passed",
+      "detail": "3 partners in SE screened; 2 eligible",
+      "source_ids": [
+        "partners.csv:P030",
+        "partners.csv:P031",
+        "partners.csv:P032"
+      ]
+    },
+    {
+      "check_id": "rates.conflict_check",
+      "description": "Duplicate active rate conflicts checked",
+      "outcome": "passed",
+      "detail": "No conflicting active rates",
+      "source_ids": []
+    },
+    {
+      "check_id": "ranking.quality_first",
+      "description": "Eligible partners ranked (quality, cost, ID)",
+      "outcome": "passed",
+      "detail": "P030 > P031",
+      "source_ids": []
+    },
+    {
+      "check_id": "financials.calculated",
+      "description": "Revenue, cost, profit and margin calculated",
+      "outcome": "passed",
+      "detail": "2 scenario(s) calculated with exact decimals",
+      "source_ids": [
+        "rates.csv:R146",
+        "rates.csv:R151"
+      ]
+    },
+    {
+      "check_id": "approval.routing",
+      "description": "Approval route determined from policy thresholds",
+      "outcome": "passed",
+      "detail": "Default: Sales review",
+      "source_ids": [
+        "commercial_policy@2026-11-24+sha256:94c7cac8ee41"
+      ]
+    }
+  ],
+  "explanation": {
+    "mode": "deterministic",
+    "label": "Rule-based explanation — no live AI",
+    "ai_generated": false,
+    "text": "Recommendation:\n- System recommendation: P030 (CCG Demo SE-01), quality 92, rate R146 at EUR 68.00/h — highest-quality eligible partner under the quality-first policy.\nCommercial implications:\n- For P030: monthly revenue EUR 10,000.00, direct cost EUR 6,800.00, gross profit EUR 3,200.00, gross margin 32.00%.\n- Required approval: Sales review.\n- Margin meets or exceeds the company target.\nTrade-offs:\n- P031 vs P030: quality -7, margin +6.00 pp, gross profit +600.00 EUR/month, same approval level.\nNext actions:\n- Submit to sales review — the engine does not grant approval.\nNo approval has been granted; authorized human review is required.",
+    "model": null,
+    "referenced_ids": [
+      "P030",
+      "R146",
+      "P031",
+      "R151"
+    ],
+    "sections": {
+      "Recommendation": [
+        "System recommendation: P030 (CCG Demo SE-01), quality 92, rate R146 at EUR 68.00/h — highest-quality eligible partner under the quality-first policy."
+      ],
+      "Commercial implications": [
+        "For P030: monthly revenue EUR 10,000.00, direct cost EUR 6,800.00, gross profit EUR 3,200.00, gross margin 32.00%.",
+        "Required approval: Sales review.",
+        "Margin meets or exceeds the company target."
+      ],
+      "Trade-offs": [
+        "P031 vs P030: quality -7, margin +6.00 pp, gross profit +600.00 EUR/month, same approval level."
+      ],
+      "Next actions": [
+        "Submit to sales review — the engine does not grant approval."
+      ]
+    }
+  },
+  "validated_advisory_actions": [],
+  "hypothetical_price_scenarios": [],
+  "ai_diagnostic_evaluation": null
+}

@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-11-24",
+  "currency": "EUR",
+  "min_quality": 75,
+  "margin_target_pct": 32,
+  "finance_below_pct": 25,
+  "executive_below_pct": 15,
+  "require_verified": true,
+  "require_active": true,
+  "require_human_review": true,
+  "ranking": [
+    "quality_score_desc",
+    "cost_per_hour_asc",
+    "partner_id_asc"
+  ],
+  "duplicate_active_rates": "block_affected_partner",
+  "external_sending": false
+}

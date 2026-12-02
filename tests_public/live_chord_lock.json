@@ -1,0 +1,33 @@
+{
+ "description": "Exact committed bytes of the live Chord deployment (public repository iel-chord, Streamlit Community Cloud). The Tempo package vendors these bytes unchanged so that Chord context hashes (policy version, data snapshot) equal the live app's.",
+ "repository": "iel-chord (public)",
+ "revision": "4bde5b4",
+ "line_endings": "CRLF as committed; never convert",
+ "files": {
+  "chord/__init__.py": "9d55ffd973afd27f500c646af8f86dcea8739a8fe78b05a849f294ee31c60776",
+  "chord/ai_exchange.py": "123376252cd48d7c6f70670076af34e11f08819a06f573075a4e38e76bc1fe96",
+  "chord/config.py": "d3e7408c6b62a631a4e6e2bf2394df3a4bb6723412b4ddba07138f70c9f1500e",
+  "chord/data_loader.py": "73c80b7b9d0a194a2fa57d48bef88d7b164c4bcf60508f9f54377b99fb50e485",
+  "chord/decision_record.py": "3bce84a7371ab8d3338b0e31f71052b67e5f55903dc0c385a4851516ef7b972b",
+  "chord/eligibility.py": "81c4daa7e5cff954bb286304cc4b8a110ad6f6830629a72becd3dbdafc647a3c",
+  "chord/engine.py": "33288b9a4288b3c3756c42833cd71073c1640ae2dc0f70724fa2863c66bf8afc",
+  "chord/explain/__init__.py": "9bb0b314c2262e051529e5662c86d4dda2d7df4989617b2450557a07c6480dc9",
+  "chord/explain/base.py": "53c1d8864a9092c9ad89b9b3f8a2575006a46abbd38227f1049731dcfed2502f",
+  "chord/explain/deterministic.py": "517c0e79a1ebed0268054b98b86d39bfdcde4d87d2d442bc5e436e33955d8caf",
+  "chord/financials.py": "6070b375b8928590f821e249952e1a73f051f7c690abee1a4306eb0d4934c0de",
+  "chord/insights.py": "def64fc25390853ee42f45aea4e7cb90a7ffc15c234d0a99b5a064a532b71500",
+  "chord/models.py": "6cda567a8f344460ba1bd4b7a134141804d3a7098ca7f05af4f6aaa8ad8ba17f",
+  "chord/money.py": "6e943b8e6d91faec4633390ed5601cc43c95e0dcb552705beafefce32b1b3366",
+  "chord/negotiation.py": "24a416bbc917d7cf541d2e20fc247e7b9d8d15b1e706cd69f8f785b732af7423",
+  "chord/policy.py": "b7cc76de0f54b581d578ff30c757f24f7c1027d49125f0022e4c605f86d802be",
+  "chord/presentation.py": "18db5215fc9ff41c9d882808c98cce3ade3bcc813019120955efc3d998ce8997",
+  "chord/scenarios.py": "201022e16506610564dbea68e2c790c1bafcdace0b751d05b9bd47af7039ca48",
+  "chord/validation.py": "a0956a0c9c2dc653e8f8758cf00fb18485f7cd2384479df498e4e7b2e62e44df",
+  "data/customers.csv": "de06ac81b7ec74fb25d329e84f5faa9e259c7db322a6a5f066181db6c352cffd",
+  "data/markets.csv": "caeeeb2a1799cafdb989c55e0b158e73b3d5925b3bfb9f85b92d96314d49ec95",
+  "data/partners.csv": "ce964c4d05c82ac789ffc4c3cf0e17166e2374f893920b4047ce4649f54798ae",
+  "data/rates.csv": "e93472773b9c483fae8f9bd97bacc135e03bbc88cca7653ff28e1668464bfaab",
+  "data/services.csv": "8dd80870c06495b1128ef24a91ae33b82c1e6d7db439c1c304b927a66d152650",
+  "policies/commercial_policy.json": "94c7cac8ee412ffe4290fe1adc43a02940c0c435faa7382a59b28c7842915e08"
+ }
+}

@@ -1,0 +1,3 @@
+# Chord policy/data identifiers are SHA-256 hashes of the exact file bytes, and the live Chord app stores CRLF.
+# Never convert line endings in this repository.
+* -text
