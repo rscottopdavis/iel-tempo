@@ -105,6 +105,26 @@ st.warning("**Simulation.** Tempo turns Chord decision records into simulated in
            "external system is contacted, every timestamp is simulated, and no task can approve a quote. Review "
            "decisions are made by people, in Chord.", icon="🧪")
 
+# UX-048-050 (Sprint 4 section G): visible usage guide. Presentation only; routing and ledger logic are unchanged.
+with st.container(border=True):
+    st.markdown("**What this helps you do:** see how a reviewed quote decision becomes clear follow-up tasks with a "
+                "named owner, and how bad, outdated or repeated records are stopped before anyone acts on them.\n\n"
+                "**How to use it**\n"
+                "1. In the sidebar (on a phone, open it with **»** at the top left), press **Sweden · standard quote**, "
+                "**Austria · Finance exception** or **Finland · blocked** to send a genuine Chord decision record.\n"
+                "2. Read the result line and *What your results mean* just below; the four counters update at once.\n"
+                "3. Open the **Task ledger** tab to see each task, its owner and status. **Simulate** buttons move a task on; "
+                "**Try: approve** shows that Tempo refuses approvals.\n"
+                "4. Under **Exception tests**, choose a case and press **Submit test case** to see a record being refused.")
+    with st.expander("Try this example · what Tempo cannot tell you"):
+        st.markdown("**Try this example (tested):** press **Sweden · standard quote**. Expected: *accepted*, 2 tasks "
+                    "(a Sales review and a hold on customer commitment). Press it again: *duplicate*, no new tasks, still 2 "
+                    "in total. Press **Austria · Finance exception**: 2 more tasks, with Finance as reviewer. Press "
+                    "**Reset simulation** to start again.\n\n"
+                    "**What Tempo cannot tell you:** whether a quote should be approved. Tempo only organises follow-up; people "
+                    "decide in Chord. Tasks, owners and timestamps are simulated, nothing is sent to a CRM or by email, and "
+                    "the ledger disappears when you close the page.")
+
 if "last" in st.session_state:
     label, res = st.session_state.last
     head = BADGE.get(res.outcome, res.outcome) + (" · duplicate: existing tasks returned, none created"
@@ -113,6 +133,26 @@ if "last" in st.session_state:
     box(f"**{label}** → {head}" + (f"  \n{len(res.tasks)} task(s)" if res.outcome == ACCEPTED else "")
         + "".join(f"  \n• {r}" for r in res.reasons)
         + (f"  \nSuperseded {len(res.superseded_task_ids)} earlier task(s)" if res.superseded_task_ids else ""))
+    # UX-048-050: plain-language reading of the last submission (values from the existing result only).
+    with st.container(border=True):
+        st.markdown("**What your results mean**")
+        if res.outcome == ACCEPTED and res.duplicate:
+            st.markdown("Tempo recognised this exact record and returned the tasks it had already created; **nothing new "
+                        "was created**, so the same work is not done twice.")
+        elif res.outcome == ACCEPTED:
+            owners = "; ".join(f"**{t.owner}**: {t.title}" for t in res.tasks)
+            st.markdown(f"Tempo checked the record and created **{len(res.tasks)} simulated task(s)**: {owners}. "
+                        + (f"They replace {len(res.superseded_task_ids)} task(s) from an earlier decision on the same "
+                           "request. " if res.superseded_task_ids else "")
+                        + ("A review task only reminds the named person to decide in Chord; Tempo cannot approve anything."
+                           if any(t.kind == "review" for t in res.tasks) else
+                           "There is **no review task**: Chord blocked this request, so the tasks fix the cause first "
+                           "and nothing is promised to the customer."))
+        else:
+            st.markdown(f"Tempo **refused** the record ({res.outcome}), so **no task was created** and nobody acts on bad "
+                        "or outdated information. Reason: " + "; ".join(res.reasons or ["see the line above"])
+                        + ". **Next:** export a fresh record from Chord and submit it again.")
+        st.caption("Nothing is sent or approved. **Next:** follow the tasks in **Task ledger**, or try another scenario.")
 
 c1, c2, c3, c4 = st.columns(4)
 open_n = sum(t.status in ("open", "acknowledged") for t in L.tasks.values())
