@@ -23,6 +23,9 @@ from tempo.chord_bridge import current_context, load_chord  # noqa: E402
 from tempo.ledger import STATUS_MEANING  # noqa: E402
 
 st.set_page_config(page_title="Tempo · simulated revenue operations", page_icon="⏱", layout="wide")
+st.markdown('<a href="https://scottdavis.de/iel-portfolio/" target="_top" style="display:inline-block;padding:.55rem '
+            '.85rem;margin:.5rem 0;border:1px solid #78938b;border-radius:6px;background:#fff;color:#173e3c;'
+            'text-decoration:none;font-weight:600">← Back to Lab portfolio</a>', unsafe_allow_html=True)
 FIX = HERE / "fixtures"
 SCEN = {"sweden": "Sweden · standard quote", "austria": "Austria · Finance exception", "finland": "Finland · blocked"}
 BADGE = {"accepted": "✅ accepted", "malformed": "⛔ malformed", "unsupported": "🚫 unsupported", "stale": "⌛ stale"}
