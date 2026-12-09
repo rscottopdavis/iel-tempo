@@ -162,7 +162,7 @@ tab_tasks, tab_time, tab_dec, tab_export, tab_about = st.tabs(
 
 with tab_tasks:
     if not L.tasks:
-        st.info("Submit a Chord decision record from the sidebar to create simulated tasks.")
+        st.info("Choose an example quote above or upload a Chord record in the sidebar to create simulated tasks.")
     for dk, d in reversed(list(L.decisions.items())):
         sup = " · superseded" if d["superseded_by"] else ""
         route = d["review"] or "blocked: " + ", ".join(d["block_reasons"])
