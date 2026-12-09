@@ -80,10 +80,7 @@ def submit(raw: str, label: str):
 L = ledger()
 with st.sidebar:
     st.markdown("### Submit a Chord decision record")
-    st.caption("Fixtures are genuine records exported by Chord's own code from its demo presets.")
-    for k, label in SCEN.items():
-        if st.button(label, key=f"fx-{k}", use_container_width=True):
-            submit(fixture_text(k), f"fixture:{k}")
+    st.caption("Use a Chord export here, or choose an example in the main workspace.")
     with st.expander("Exception tests"):
         cases = test_inputs()
         choice = st.selectbox("Case", list(cases), label_visibility="collapsed")
@@ -110,15 +107,11 @@ st.warning("**Simulation.** Tempo turns Chord decision records into simulated in
 
 # UX-048-050 (Sprint 4 section G): visible usage guide. Presentation only; routing and ledger logic are unchanged.
 with st.container(border=True):
-    st.markdown("**What this helps you do:** see how a reviewed quote decision becomes clear follow-up tasks with a "
-                "named owner, and how bad, outdated or repeated records are stopped before anyone acts on them.\n\n"
-                "**How to use it**\n"
-                "1. In the sidebar (on a phone, open it with **»** at the top left), press **Sweden · standard quote**, "
-                "**Austria · Finance exception** or **Finland · blocked** to send a genuine Chord decision record.\n"
-                "2. Read the result line and *What your results mean* just below; the four counters update at once.\n"
-                "3. Open the **Task ledger** tab to see each task, its owner and status. **Simulate** buttons move a task on; "
-                "**Try: approve** shows that Tempo refuses approvals.\n"
-                "4. Under **Exception tests**, choose a case and press **Submit test case** to see a record being refused.")
+    st.markdown("### Who owns the next step?")
+    st.write("Choose an example quote. Then open the task ledger to see who owns each action and why.")
+    for k, label in SCEN.items():
+        if st.button(label, key=f"fx-{k}", use_container_width=True):
+            submit(fixture_text(k), f"fixture:{k}")
     with st.expander("Try this example · what Tempo cannot tell you"):
         st.markdown("**Try this example (tested):** press **Sweden · standard quote**. Expected: *accepted*, 2 tasks "
                     "(a Sales review and a hold on customer commitment). Press it again: *duplicate*, no new tasks, still 2 "
