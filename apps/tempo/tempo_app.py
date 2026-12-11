@@ -109,7 +109,10 @@ st.warning("**Simulation.** Tempo turns Chord decision records into simulated in
 # UX-048-050 (Sprint 4 section G): visible usage guide. Presentation only; routing and ledger logic are unchanged.
 with st.container(border=True):
     st.markdown("### Who owns the next step?")
-    st.write("Choose an example quote. Then open the task ledger to see who owns each action and why.")
+    st.write("A commercial decision is only the beginning. Take a fictional quote from Chord and see how "
+             "Tempo assigns responsibility, tracks handoffs and prevents premature customer commitments.")
+    st.markdown("**1. Choose a quote · 2. Follow the work · 3. Inspect the audit trail**")
+    st.caption("Sweden: routine Sales review. Austria: Finance exception. Finland: resolve delivery obstacles first.")
     for k, label in SCEN.items():
         if st.button(label, key=f"fx-{k}", use_container_width=True):
             submit(fixture_text(k), f"fixture:{k}")
@@ -150,6 +153,43 @@ if "last" in st.session_state:
                         "or outdated information. Reason: " + "; ".join(res.reasons or ["see the line above"])
                         + ". **Next:** export a fresh record from Chord and submit it again.")
         st.caption("Nothing is sent or approved. **Next:** follow the tasks in **Task ledger**, or try another scenario.")
+
+# A decision-specific view, derived from the ledger rather than a second workflow state.
+last = st.session_state.get("last")
+if last and last[1].outcome == ACCEPTED:
+    selected = last[1].decision_key
+    decision = L.decisions[selected]
+    current_tasks = [L.tasks[tid] for tid in decision["task_ids"]]
+    with st.container(border=True):
+        st.subheader("2. Follow this quote through the organization")
+        st.caption("Live view of the simulated ledger. Handoff progress is not commercial approval.")
+        if decision["superseded_by"]:
+            st.warning("This decision has been superseded. Inspect the newer decision before taking further action.")
+        actionable = [t for t in current_tasks if L.allowed_next(t.task_id)]
+        waiting = [t for t in current_tasks if t.status == "waiting"]
+        c = st.columns(3)
+        c[0].metric("Assigned tasks", len(current_tasks))
+        c[1].metric("Can act now", len(actionable))
+        c[2].metric("Waiting for prerequisite", len(waiting))
+        for t in current_tasks:
+            st.markdown(f"**{t.owner} — {t.title}**")
+            st.caption(STATUS_MEANING.get(t.status, t.status))
+            if t.depends_on and t.status == "waiting":
+                prerequisite = next((p for p in current_tasks if p.action == t.depends_on), None)
+                if prerequisite:
+                    st.write(f"Waiting for {prerequisite.owner}: {prerequisite.title}")
+            for n in L.allowed_next(t.task_id):
+                labels = {"acknowledged": "Acknowledge task", "handed_off": "Hand off for human review",
+                          "remediation_reported": "Report remediation", "correction_reported": "Report correction"}
+                if st.button(labels.get(n, n), key=f"journey-{t.task_id}-{n}"):
+                    L.transition(t.task_id, n)
+                    st.rerun()
+        st.info("Customer commitment remains outside Tempo. People make commercial decisions in Chord.")
+        with st.expander("3. Inspect this quote's audit trail"):
+            for ev in L.events:
+                if ev.get("decision_key") == selected:
+                    st.write(f"{ev['seq']}. {ev['detail']}")
+            st.caption("All events and timestamps are simulated.")
 
 c1, c2, c3, c4 = st.columns(4)
 open_n = sum(t.status in ("open", "acknowledged") for t in L.tasks.values())
