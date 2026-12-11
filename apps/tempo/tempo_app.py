@@ -77,6 +77,12 @@ def submit(raw: str, label: str):
     st.session_state.last = (label, ledger().submit(raw, label))
 
 
+def decision_label(source: str) -> str:
+    if source.startswith("fixture:"):
+        return SCEN.get(source.removeprefix("fixture:"), source)
+    return source
+
+
 # ------------------------------------------------------------------ sidebar
 L = ledger()
 with st.sidebar:
@@ -130,7 +136,7 @@ if "last" in st.session_state:
     head = BADGE.get(res.outcome, res.outcome) + (" · duplicate: existing tasks returned, none created"
                                                   if res.duplicate else "")
     box = st.success if res.outcome == ACCEPTED and not res.duplicate else st.info if res.duplicate else st.error
-    box(f"**{label}** → {head}" + (f"  \n{len(res.tasks)} task(s)" if res.outcome == ACCEPTED else "")
+    box(f"**{decision_label(label)}** → {head}" + (f"  \n{len(res.tasks)} task(s)" if res.outcome == ACCEPTED else "")
         + "".join(f"  \n• {r}" for r in res.reasons)
         + (f"  \nSuperseded {len(res.superseded_task_ids)} earlier task(s)" if res.superseded_task_ids else ""))
     # UX-048-050: plain-language reading of the last submission (values from the existing result only).
@@ -207,7 +213,7 @@ with tab_tasks:
     for dk, d in reversed(list(L.decisions.items())):
         sup = " · superseded" if d["superseded_by"] else ""
         route = d["review"] or "blocked: " + ", ".join(d["block_reasons"])
-        st.markdown(f"#### {d['source']} — {route}{sup}")
+        st.markdown(f"#### {decision_label(d['source'])} - {route}{sup}")
         st.caption(f"Decision {dk} · Chord status `{d['chord_status']}` · partner {d['selected_partner'] or '—'} · "
                    f"received {d['submissions']}×")
         for tid in d["task_ids"]:
